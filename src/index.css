@@ -1,0 +1,239 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #0b1020;
+  color: #e5e7eb;
+  font-family: Inter, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #0b1224;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid #1f2a44;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+
+.dashboard-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: "camera map" "controls status";
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+}
+
+.dashboard-grid .panel {
+  min-height: 0;
+}
+
+.controls-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.controls-row > * {
+  flex: 1 1 280px;
+}
+
+.robot-gallery {
+  margin: 0 12px 12px;
+  display: grid;
+  gap: 16px;
+}
+
+.robot-gallery h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.robot-gallery p {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.robot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.robot-card {
+  background: #0b1224;
+  border: 1px solid #1f2a44;
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.robot-card.is-active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.robot-card:hover {
+  transform: translateY(-2px);
+}
+
+.robot-image {
+  height: 130px;
+  border-radius: 12px;
+  border: 1px solid #1f2a44;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.robot-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.robot-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.robot-tagline {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.robot-button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 12px;
+}
+
+.robot-details {
+  border: 1px solid #1f2a44;
+  border-radius: 14px;
+  padding: 14px;
+  background: #0f172a;
+  display: grid;
+  gap: 10px;
+}
+
+.robot-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.robot-details h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.robot-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.robot-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-size: 11px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.robot-description {
+  margin: 0;
+  color: #cbd5f5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "camera" "map" "controls" "status";
+  }
+}
+
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}
